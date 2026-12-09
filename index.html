@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUSE 邀請碼交換站｜互換邀請碼，雙方各拿 10 億 Muse 代幣</title>
+<meta name="description" content="Meta 的 AI 助理 Muse 開放台灣使用。在這裡抽一組別人的邀請碼去兌換，也把你的碼留下來給下一位，雙方各拿 10 億 Muse 代幣。附兌換與邀請教學。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://musecode-tw.github.io/">
+<meta property="og:title" content="MUSE 邀請碼交換站｜雙方各拿 10 億 Muse 代幣">
+<meta property="og:description" content="抽一組邀請碼去兌換，再把你的碼留給下一位。附兌換、邀請步驟教學。">
+<meta property="og:image" content="https://musecode-tw.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF5EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B5FD8'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FBF5EE; --card:#FFFFFF; --ink:#1F1B16; --muted:#6B6158; --line:#EADFD3;
+  --blue:#0B5FD8; --blue-ink:#0A4FB3; --blue-soft:#E7F0FD;
+  --orange:#EE6A25; --orange-soft:#FDEBDF; --mint:#D6F3EC; --tile:#F2F0EE;
+  --ok:#1E8E5A; --warn:#B4461B;
+  --r:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;font-size:16px}
+a{color:var(--blue)}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
+.top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+h1{font-size:clamp(30px,8.4vw,42px);line-height:1.15;margin:18px 0 10px;letter-spacing:.01em}
+h1 .muse{color:var(--blue)}
+.lede{margin:0 0 6px;font-size:17px;color:#3A332C}
+.lede b{color:var(--orange)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;margin-top:20px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 10px 30px -18px rgba(60,40,20,.25)}
+.card h2{font-size:20px;margin:0 0 4px}
+.card .sub{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.tiles{display:flex;gap:8px;justify-content:center;margin:6px 0 18px}
+.tile{flex:1 1 0;max-width:62px;aspect-ratio:5/6;display:grid;place-items:center;background:var(--tile);border-radius:14px;
+  font:700 clamp(24px,7.5vw,34px)/1 "SF Mono","Consolas","Roboto Mono",monospace;color:var(--ink)}
+.tiles.loading .tile{color:transparent;background:linear-gradient(90deg,#efebe7 0,#f7f4f1 50%,#efebe7 100%);background-size:200% 100%;animation:sh 1.2s infinite linear}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.tiles.loading .tile{animation:none}}
+.row{display:flex;gap:10px}
+.btn{appearance:none;border:0;border-radius:999px;padding:14px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;min-height:50px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.input:focus-visible,.link:focus-visible{outline:3px solid #8DB6F2;outline-offset:2px}
+.primary{background:var(--blue);color:#fff;flex:1.4}
+.primary:hover{background:var(--blue-ink)}
+.ghost{background:var(--blue-soft);color:var(--blue-ink);flex:1}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.link{background:none;border:0;padding:4px 0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
+.note{margin-top:14px;font-size:14px;background:var(--orange-soft);color:#7A3410;border-radius:12px;padding:10px 12px}
+.input{width:100%;font:700 26px/1.2 "SF Mono","Consolas","Roboto Mono",monospace;letter-spacing:.32em;text-transform:uppercase;text-align:center;
+  border:2px solid var(--line);border-radius:14px;padding:14px 10px;background:#FFFDFB;color:var(--ink)}
+.input::placeholder{letter-spacing:.08em;font-size:17px;font-weight:500;color:#B3A79B;font-family:inherit}
+.input:focus{border-color:var(--blue);outline:none}
+form .btn{width:100%;margin-top:12px}
+.msg{min-height:22px;margin:10px 0 0;font-size:14.5px}
+.msg.ok{color:var(--ok)} .msg.err{color:var(--warn)}
+.mine{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--mint);font-size:14.5px}
+.mine b{font-family:"SF Mono","Consolas",monospace;letter-spacing:.08em}
+.sec{margin-top:36px}
+.sec>h2{font-size:22px;margin:0 0 4px}
+.sec>p.sub{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.st{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.st::before{content:counter(s);flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px;margin-top:1px}
+.st b{color:var(--blue-ink)}
+.steps.orange .st::before{background:var(--orange)}
+.steps.orange .st b{color:var(--orange)}
+.shot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #eee}
+.kbd{display:inline-block;font:600 13px/1 "Consolas",monospace;border:1px solid #d8d0c7;border-bottom-width:2px;border-radius:6px;padding:3px 6px;background:#fff}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 2px;color:#3A332C;font-size:15px}
+footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1F1B16;color:#fff;padding:12px 18px;border-radius:999px;
+  font-size:15px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="badge"><span class="dot"></span><span id="liveCount">邀請碼輪流發送中</span></span><span>非官方・網友互助</span></div>
+
+  <h1>互換 <span class="muse">MUSE</span> 邀請碼<br>雙方各拿 10 億代幣</h1>
+  <p class="lede">Meta 的 AI 助理 Muse 開放台灣使用了。新帳號在<b>加入後 48 小時內</b>兌換別人的邀請碼，你和對方都能拿到 <b>10 億枚 Muse 代幣</b>。</p>
+
+  <!-- 抽碼 -->
+  <section class="card" aria-labelledby="drawTitle">
+    <h2 id="drawTitle">輪到這組邀請碼</h2>
+    <p class="sub">大家留的碼會輪流發出，每個人都有機會被兌換到。</p>
+    <div class="tiles loading" id="tiles" aria-live="polite" aria-label="邀請碼載入中">
+      <span class="tile">·</span><span class="tile">·</span><span class="tile">·</span><span class="tile">·</span><span class="tile">·</span><span class="tile">·</span>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="copyBtn" disabled>複製邀請碼</button>
+      <button class="btn ghost" id="nextBtn" disabled>換一組</button>
+    </div>
+    <div class="meta">
+      <a class="link" href="#redeem">不會兌換？看教學</a>
+      <button class="link" id="reportBtn" disabled>這組不能用？回報</button>
+    </div>
+    <div class="note" id="fallback" hidden></div>
+  </section>
+
+  <!-- 留碼 -->
+  <section class="card" aria-labelledby="addTitle">
+    <h2 id="addTitle">留下你的邀請碼</h2>
+    <p class="sub">你兌換完之後，換你把碼留下來。下一位拿到你的碼去兌換，你們兩個都能拿到 10 億代幣。</p>
+    <form id="addForm" autocomplete="off" novalidate>
+      <label class="sr" for="codeInput">你的 6 碼邀請碼</label>
+      <input class="input" id="codeInput" name="code" inputmode="latin" maxlength="6" placeholder="輸入 6 碼，例如 1PBGLX" spellcheck="false" autocapitalize="characters">
+      <button class="btn primary" id="addBtn" type="submit">加入輪流</button>
+      <p class="msg" id="addMsg" role="status"></p>
+    </form>
+    <div class="mine" id="mine"></div>
+  </section>
+
+  <!-- 兌換教學 -->
+  <section class="sec" id="redeem" aria-labelledby="redeemTitle">
+    <h2 id="redeemTitle">怎麼兌換邀請碼</h2>
+    <p class="sub">電腦版畫面示範（muse.ai）。新帳號要在加入後 48 小時內完成。</p>
+    <ol class="steps">
+      <li><div class="st"><div>點左下角的 <b>☰ 選單</b>，選 <b>設定</b>（也可以直接按 <span class="kbd">Ctrl</span> + <span class="kbd">,</span>）。</div></div>
+        <img class="shot" src="img/menu.jpg" width="880" height="540" alt="左下角選單打開，最下面一項是設定" loading="lazy"></li>
+      <li><div class="st"><div>在 <b>一般</b> 頁面點 <b>兌換邀請代碼</b>。</div></div>
+        <img class="shot" src="img/settings.jpg" width="900" height="442" alt="設定的一般頁面，有一列兌換邀請代碼" loading="lazy"></li>
+      <li><div class="st"><div>輸入 6 碼邀請碼，按 <b>確認</b>。</div></div>
+        <img class="shot" src="img/redeem_filled.jpg" width="900" height="973" alt="兌換代碼視窗，六格輸入框填好邀請碼，下方是確認按鈕" loading="lazy"></li>
+      <li><div class="st"><div>看到 <b>你已加入</b> 就成功了。</div></div>
+        <img class="shot" src="img/success.jpg" width="900" height="973" alt="你已加入，已兌換邀請碼" loading="lazy"></li>
+      <li><div class="st"><div>回到 <b>設定 › 一般 › 使用量</b>，「額外符元」會多出 <b>10 億</b>，而且<b>永不過期</b>。</div></div>
+        <img class="shot" src="img/usage.jpg" width="900" height="364" alt="使用量：額外符元，剩餘 10 億個符元，永不過期" loading="lazy"></li>
+    </ol>
+  </section>
+
+  <!-- 邀請教學 -->
+  <section class="sec" id="invite" aria-labelledby="inviteTitle">
+    <h2 id="inviteTitle">怎麼找到你自己的邀請碼</h2>
+    <p class="sub">找到之後回到上面「留下你的邀請碼」貼上，或直接傳給朋友。</p>
+    <ol class="steps orange">
+      <li><div class="st"><div>點右上角的 <b>🎁 邀請</b>。</div></div>
+        <img class="shot" src="img/invite_btn2.jpg" width="590" height="420" alt="畫面右上角的邀請按鈕" loading="lazy"></li>
+      <li><div class="st"><div>把灰色的 <b>「刮除以顯示」</b> 那一條刮開。</div></div>
+        <img class="shot" src="img/scratch.jpg" width="740" height="864" alt="邀請朋友視窗，邀請碼被灰色刮刮條蓋住" loading="lazy"></li>
+      <li><div class="st"><div>刮開就是你的 6 碼邀請碼。抄下來，或按 <b>複製推介連結</b> 傳給朋友。</div></div>
+        <img class="shot" src="img/code.jpg" width="740" height="864" alt="刮開後顯示邀請碼，下方是複製推介連結按鈕" loading="lazy"></li>
+    </ol>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="sec faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">常見問題</h2>
+    <details><summary>10 億代幣是什麼？會過期嗎？</summary>
+      <p>是 Muse 裡的額外使用額度，用完前都能用，畫面上寫「永不過期」。官方說明它不是金錢或禮物卡，只能在 Muse 使用，不能轉讓或退款。</p></details>
+    <details><summary>我已經註冊很久了，還能兌換嗎？</summary>
+      <p>官方寫的是「好友在加入後的 48 小時內」到設定裡兌換。超過 48 小時的帳號可能就沒辦法兌換了，但你還是可以把自己的碼留在這裡給新朋友用。</p></details>
+    <details><summary>抽到的碼不能用怎麼辦？</summary>
+      <p>按「換一組」再抽一次，並按「這組不能用？回報」。被多人回報的碼會自動停止發送。</p></details>
+    <details><summary>這個網站會存我的資料嗎？</summary>
+      <p>只存你自己貼上的 6 碼邀請碼和留碼時間，不需要登入，也不收任何個人資料。</p></details>
+  </section>
+
+  <footer>
+    本站是網友自發的邀請碼互換站，不是 Meta 或 Muse 的官方網站。Muse、Meta 為各自權利人所有；兌換規則以 Muse 官方畫面為準。
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  // 部署後填入 Google Apps Script 的網址；留空時為本機預覽模式（資料只存在這台瀏覽器）
+  const API = "https://script.google.com/macros/s/AKfycbyl-b2h-LZhQ0vz6Jpj3Hqu7tQXVJ_A8uu5TZt_U0FHnF0VwHyV7X8lLpUSFU_ggKw1/exec";
+  const OWNER = "1PBGLX";
+  const RE = /^[A-Z0-9]{6}$/;
+
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+  let current = "";
+  let seen = store.get("muse_seen", []);
+  let mine = store.get("muse_mine", "");
+
+  function toast(t) {
+    const el = $("toast"); el.textContent = t; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+
+  // ---- 本機預覽用的假後端 ----
+  function mock(p) {
+    let db = store.get("muse_mockdb", null);
+    if (!db) db = [{ code: OWNER, shown: 0, reports: 0, on: true }, { code: "XKLP6W", shown: 0, reports: 0, on: true }];
+    const active = db.filter(r => r.on);
+    let res = { ok: true };
+    if (p.a === "next") {
+      const ex = new Set((p.ex || "").split(","));
+      let pool = active.filter(r => !ex.has(r.code));
+      if (!pool.length) pool = active.filter(r => r.code !== p.mine);
+      if (!pool.length) res = { ok: false, err: "empty" };
+      else { pool.sort((a, b) => a.shown - b.shown); pool[0].shown++; res = { ok: true, code: pool[0].code, total: active.length }; }
+    } else if (p.a === "add") {
+      const c = (p.code || "").toUpperCase();
+      if (!RE.test(c)) res = { ok: false, err: "format" };
+      else if (db.some(r => r.code === c)) res = { ok: true, dup: true, shown: db.find(r => r.code === c).shown };
+      else { db.push({ code: c, shown: 0, reports: 0, on: true }); res = { ok: true, shown: 0 }; }
+    } else if (p.a === "report") {
+      const r = db.find(r => r.code === p.code); if (r) { r.reports++; if (r.reports >= 3) r.on = false; }
+    } else if (p.a === "mine") {
+      const r = db.find(r => r.code === p.code); res = { ok: true, shown: r ? r.shown : 0, found: !!r };
+    }
+    store.set("muse_mockdb", db);
+    return new Promise(ok => setTimeout(() => ok(res), 250));
+  }
+
+  async function call(params) {
+    if (!API) return mock(params);
+    const u = new URL(API);
+    Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
+    u.searchParams.set("_", Date.now());
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const r = await fetch(u.toString(), { signal: ctrl.signal });
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+
+  function showCode(code) {
+    const tiles = $("tiles");
+    tiles.classList.remove("loading");
+    tiles.setAttribute("aria-label", "邀請碼 " + code.split("").join(" "));
+    [...tiles.children].forEach((el, i) => { el.textContent = code[i] || ""; });
+    current = code;
+    ["copyBtn", "nextBtn", "reportBtn"].forEach(id => $(id).disabled = false);
+  }
+  function loading() {
+    $("tiles").classList.add("loading");
+    ["copyBtn", "nextBtn", "reportBtn"].forEach(id => $(id).disabled = true);
+  }
+
+  async function draw() {
+    loading();
+    $("fallback").hidden = true;
+    const ex = [...new Set([...seen, mine].filter(Boolean))].slice(-30).join(",");
+    try {
+      const r = await call({ a: "next", ex, mine });
+      if (!r || !r.ok || !RE.test(r.code || "")) throw new Error((r && r.err) || "bad");
+      showCode(r.code);
+      seen = [...seen.filter(c => c !== r.code), r.code].slice(-30);
+      store.set("muse_seen", seen);
+      if (r.total) $("liveCount").textContent = r.total + " 組邀請碼輪流中";
+    } catch (e) {
+      showCode(OWNER);
+      $("fallback").hidden = false;
+      $("fallback").textContent = "暫時連不上交換資料庫，先給你站長的碼 " + OWNER + "。過一下再按「換一組」試試。";
+    }
+  }
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch {}
+      ta.remove(); return ok;
+    }
+  }
+
+  async function showMine() {
+    if (!mine) return;
+    const box = $("mine");
+    box.style.display = "block";
+    box.textContent = "";
+    const t1 = document.createTextNode("你留的碼 ");
+    const b = document.createElement("b"); b.textContent = mine;
+    const t2 = document.createTextNode(" 已加入輪流。");
+    box.append(t1, b, t2);
+    try {
+      const r = await call({ a: "mine", code: mine });
+      if (r && r.ok && r.found) box.append(document.createTextNode("目前已經發給 " + (r.shown || 0) + " 位網友。"));
+    } catch {}
+  }
+
+  $("copyBtn").addEventListener("click", async () => {
+    if (!current) return;
+    toast((await copy(current)) ? "已複製 " + current + "，去 Muse 兌換吧" : "複製失敗，請手動抄下 " + current);
+  });
+  $("nextBtn").addEventListener("click", draw);
+  $("reportBtn").addEventListener("click", async () => {
+    if (!current) return;
+    if (!confirm("確定 " + current + " 這組不能用了嗎？被多人回報的碼會停止發送。")) return;
+    try { await call({ a: "report", code: current }); } catch {}
+    toast("謝謝回報，幫你換一組");
+    draw();
+  });
+
+  const input = $("codeInput");
+  input.addEventListener("input", () => {
+    const v = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+    if (v !== input.value) input.value = v;
+  });
+  $("addForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const code = input.value.toUpperCase();
+    const msg = $("addMsg");
+    msg.className = "msg";
+    if (!RE.test(code)) { msg.classList.add("err"); msg.textContent = "邀請碼是 6 個英文字母或數字，請再檢查一下。"; return; }
+    $("addBtn").disabled = true; msg.textContent = "送出中…";
+    try {
+      const r = await call({ a: "add", code });
+      if (!r || !r.ok) throw new Error((r && r.err) || "bad");
+      mine = code; store.set("muse_mine", mine);
+      msg.classList.add("ok");
+      msg.textContent = r.dup ? "這組碼已經在輪流名單裡了，不用重複留。" : "加入成功！你的碼會輪流發給下一位網友。";
+      input.value = "";
+      showMine();
+    } catch (err) {
+      msg.classList.add("err");
+      msg.textContent = String(err.message) === "busy" || String(err.message) === "rate"
+        ? "現在太多人在留碼，等幾秒再送一次。" : "送出失敗，等一下再試試。";
+    } finally { $("addBtn").disabled = false; }
+  });
+
+  draw();
+  showMine();
+})();
+</script>
+</body>
+</html>
