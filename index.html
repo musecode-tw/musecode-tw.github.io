@@ -86,6 +86,16 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1F1B16;color:#fff;padding:12px 18px;border-radius:999px;
   font-size:15px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:9}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.rule{margin:0 0 16px;font-size:13.5px;color:#5A4E43;background:var(--tile);border-radius:12px;padding:9px 12px;line-height:1.55}
+.rule b{color:var(--ink)}
+.author{border-color:#F6C9AE;background:linear-gradient(180deg,#FFF8F3 0,#fff 70%)}
+.author .tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--orange);background:var(--orange-soft);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.acode{display:flex;align-items:center;gap:12px;margin:4px 0 0}
+.acode .code{flex:1;text-align:center;font:700 clamp(26px,8vw,34px)/1 "SF Mono","Consolas","Roboto Mono",monospace;letter-spacing:.14em;
+  background:#fff;border:2px solid #F6C9AE;border-radius:14px;padding:14px 6px;color:var(--ink)}
+.acode .btn{flex:0 0 auto;background:var(--orange);color:#fff}
+.acode .btn:hover{background:#D85A18}
+.author .small{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -96,10 +106,23 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
   <h1>互換 <span class="muse">MUSE</span> 邀請碼<br>雙方各拿 10 億代幣</h1>
   <p class="lede">Meta 的 AI 助理 Muse 開放台灣使用了。新帳號在<b>加入後 48 小時內</b>兌換別人的邀請碼，你和對方都能拿到 <b>10 億枚 Muse 代幣</b>。</p>
 
+  <!-- 贊助作者（自由選擇，不影響下面的輪流） -->
+  <section class="card author" id="authorBox" aria-labelledby="authorTitle" hidden>
+    <span class="tag">自由選擇</span>
+    <h2 id="authorTitle">優先贊助作者</h2>
+    <p class="sub">這個互換站是作者自己做的。想支持的話，可以先用作者的邀請碼，你一樣拿 10 億代幣。不想用也沒關係，往下抽一組大家留的碼就好。</p>
+    <div class="acode">
+      <span class="code" id="authorCode" aria-live="polite"></span>
+      <button class="btn" id="authorBtn">複製</button>
+    </div>
+    <p class="small">作者有三組碼輪流放在這裡，每組被複製滿 20 次就換下一組。</p>
+  </section>
+
   <!-- 抽碼 -->
   <section class="card" aria-labelledby="drawTitle">
     <h2 id="drawTitle">輪到這組邀請碼</h2>
     <p class="sub">大家留的碼會輪流發出，每個人都有機會被兌換到。</p>
+    <p class="rule">因為留碼的人很多：每組碼發出<b>滿 5 次會暫時封存</b>，讓新留的碼先發；等沒有新的碼了，封存的碼才會再拿出來輪流。每組<b>最多發 20 次就下架</b>。</p>
     <div class="tiles loading" id="tiles" aria-live="polite" aria-label="邀請碼載入中">
       <span class="tile">·</span><span class="tile">·</span><span class="tile">·</span><span class="tile">·</span><span class="tile">·</span><span class="tile">·</span>
     </div>
@@ -114,13 +137,14 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
     <div class="note" id="fallback" hidden></div>
   </section>
 
+
   <!-- 留碼 -->
   <section class="card" aria-labelledby="addTitle">
     <h2 id="addTitle">留下你的邀請碼</h2>
     <p class="sub">你兌換完之後，換你把碼留下來。下一位拿到你的碼去兌換，你們兩個都能拿到 10 億代幣。</p>
     <form id="addForm" autocomplete="off" novalidate>
       <label class="sr" for="codeInput">你的 6 碼邀請碼</label>
-      <input class="input" id="codeInput" name="code" inputmode="latin" maxlength="6" placeholder="輸入 6 碼，例如 1PBGLX" spellcheck="false" autocapitalize="characters">
+      <input class="input" id="codeInput" name="code" inputmode="latin" maxlength="6" placeholder="輸入你的 6 碼邀請碼" spellcheck="false" autocapitalize="characters">
       <button class="btn primary" id="addBtn" type="submit">加入輪流</button>
       <p class="msg" id="addMsg" role="status"></p>
     </form>
@@ -168,6 +192,10 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
       <p>官方寫的是「好友在加入後的 48 小時內」到設定裡兌換。超過 48 小時的帳號可能就沒辦法兌換了，但你還是可以把自己的碼留在這裡給新朋友用。</p></details>
     <details><summary>抽到的碼不能用怎麼辦？</summary>
       <p>按「換一組」再抽一次，並按「這組不能用？回報」。被多人回報的碼會自動停止發送。</p></details>
+    <details><summary>為什麼我的碼發了 5 次就停了？</summary>
+      <p>因為留碼的人很多，每組碼發滿 5 次會先暫時封存，讓還沒被發過的新碼先輪。等新的碼都發完了，封存的碼會再拿出來輪流，每組最多發 20 次就下架。</p></details>
+    <details><summary>「優先贊助作者」是什麼？</summary>
+      <p>是作者自己的邀請碼，放在獨立的區塊，要不要用由你決定。作者的碼不會混進大家的輪流，所以不會佔掉其他網友被抽到的機會。</p></details>
     <details><summary>這個網站會存我的資料嗎？</summary>
       <p>只存你自己貼上的 6 碼邀請碼和留碼時間，不需要登入，也不收任何個人資料。</p></details>
   </section>
@@ -182,7 +210,7 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
 (() => {
   // 部署後填入 Google Apps Script 的網址；留空時為本機預覽模式（資料只存在這台瀏覽器）
   const API = "https://script.google.com/macros/s/AKfycbyl-b2h-LZhQ0vz6Jpj3Hqu7tQXVJ_A8uu5TZt_U0FHnF0VwHyV7X8lLpUSFU_ggKw1/exec";
-  const OWNER = "1PBGLX";
+  const OWNER = "PU3VPV";
   const RE = /^[A-Z0-9]{6}$/;
 
   const $ = id => document.getElementById(id);
@@ -202,15 +230,27 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
   // ---- 本機預覽用的假後端 ----
   function mock(p) {
     let db = store.get("muse_mockdb", null);
-    if (!db) db = [{ code: OWNER, shown: 0, reports: 0, on: true }, { code: "XKLP6W", shown: 0, reports: 0, on: true }];
-    const active = db.filter(r => r.on);
+    const AUTHOR = ["PU3VPV", "XKLP6W", "1PBGLX"];
+    if (!db) db = [{ code: "AAAAA1", shown: 0, reports: 0, on: true }, { code: "BBBBB2", shown: 6, reports: 0, on: true }];
+    let au = store.get("muse_mockau", { PU3VPV: 0, XKLP6W: 0, "1PBGLX": 0 });
+    const active = db.filter(r => r.on && r.shown < 20 && !AUTHOR.includes(r.code));
+    const state = r => (!r.on || r.shown >= 20) ? "retired" : r.shown >= 5 ? "rested" : "fresh";
     let res = { ok: true };
     if (p.a === "next") {
       const ex = new Set((p.ex || "").split(","));
-      let pool = active.filter(r => !ex.has(r.code));
-      if (!pool.length) pool = active.filter(r => r.code !== p.mine);
+      const all = active.filter(r => r.code !== p.mine);
+      const fresh = all.filter(r => r.shown < 5);
+      const tier = fresh.length ? fresh : all;
+      let pool = tier.filter(r => !ex.has(r.code));
+      if (!pool.length) pool = tier;
       if (!pool.length) res = { ok: false, err: "empty" };
-      else { pool.sort((a, b) => a.shown - b.shown); pool[0].shown++; res = { ok: true, code: pool[0].code, total: active.length }; }
+      else { pool.sort((a, b) => a.shown - b.shown); pool[0].shown++; if (pool[0].shown >= 20) pool[0].on = false; res = { ok: true, code: pool[0].code, total: all.length, fresh: fresh.length }; }
+    } else if (p.a === "author") {
+      const left = AUTHOR.filter(c => au[c] < 20).sort((a, b) => au[a] - au[b]);
+      res = { ok: true, code: left[0] || "", left: left.length };
+    } else if (p.a === "acopy") {
+      if (AUTHOR.includes(p.code) && au[p.code] < 20) au[p.code]++;
+      store.set("muse_mockau", au);
     } else if (p.a === "add") {
       const c = (p.code || "").toUpperCase();
       if (!RE.test(c)) res = { ok: false, err: "format" };
@@ -219,7 +259,7 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
     } else if (p.a === "report") {
       const r = db.find(r => r.code === p.code); if (r) { r.reports++; if (r.reports >= 3) r.on = false; }
     } else if (p.a === "mine") {
-      const r = db.find(r => r.code === p.code); res = { ok: true, shown: r ? r.shown : 0, found: !!r };
+      const r = db.find(r => r.code === p.code); res = { ok: true, shown: r ? r.shown : 0, found: !!r, state: r ? state(r) : "" };
     }
     store.set("muse_mockdb", db);
     return new Promise(ok => setTimeout(() => ok(res), 250));
@@ -261,7 +301,7 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
       showCode(r.code);
       seen = [...seen.filter(c => c !== r.code), r.code].slice(-30);
       store.set("muse_seen", seen);
-      if (r.total) $("liveCount").textContent = r.total + " 組邀請碼輪流中";
+      if (r.total) $("liveCount").textContent = r.total + " 組邀請碼輪流中" + (typeof r.fresh === "number" ? "・" + r.fresh + " 組新碼優先" : "");
     } catch (e) {
       showCode(OWNER);
       $("fallback").hidden = false;
@@ -290,7 +330,13 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
     box.append(t1, b, t2);
     try {
       const r = await call({ a: "mine", code: mine });
-      if (r && r.ok && r.found) box.append(document.createTextNode("目前已經發給 " + (r.shown || 0) + " 位網友。"));
+      if (r && r.ok && r.found) {
+        const n = r.shown || 0;
+        const tail = r.state === "retired" ? "已經發滿 20 次下架了，謝謝你！"
+          : r.state === "rested" ? "已經發給 " + n + " 位網友，目前暫時封存，等新的碼發完會再輪到你。"
+          : "目前已經發給 " + n + " 位網友（滿 5 次會暫時封存）。";
+        box.append(document.createTextNode(tail));
+      }
     } catch {}
   }
 
@@ -334,7 +380,31 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
     } finally { $("addBtn").disabled = false; }
   });
 
+  // ---- 贊助作者 ----
+  let authorCode = "";
+  async function loadAuthor() {
+    try {
+      const r = await call({ a: "author" });
+      if (!r || !r.ok || !RE.test(r.code || "")) { $("authorBox").hidden = true; return; }
+      authorCode = r.code;
+      $("authorCode").textContent = authorCode;
+      $("authorBox").hidden = false;
+    } catch { $("authorBox").hidden = true; }
+  }
+  $("authorBtn").addEventListener("click", async () => {
+    if (!authorCode) return;
+    const code = authorCode;
+    toast((await copy(code)) ? "已複製作者的碼 " + code + "，謝謝支持！" : "複製失敗，請手動抄下 " + code);
+    const k = "muse_acopied";
+    const done = store.get(k, []);
+    if (!done.includes(code)) {
+      store.set(k, [...done, code]);
+      try { await call({ a: "acopy", code }); } catch {}
+    }
+  });
+
   draw();
+  loadAuthor();
   showMine();
 })();
 </script>
