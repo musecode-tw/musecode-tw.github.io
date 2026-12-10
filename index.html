@@ -115,14 +115,13 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
       <span class="code" id="authorCode" aria-live="polite"></span>
       <button class="btn" id="authorBtn">複製</button>
     </div>
-    <p class="small">作者有三組碼輪流放在這裡，每組被複製滿 20 次就換下一組。</p>
+    <p class="small">作者有三組碼，會輪流放在這裡。</p>
   </section>
 
   <!-- 抽碼 -->
   <section class="card" aria-labelledby="drawTitle">
     <h2 id="drawTitle">輪到這組邀請碼</h2>
     <p class="sub">大家留的碼會輪流發出，每個人都有機會被兌換到。</p>
-    <p class="rule">因為留碼的人很多：每組碼發出<b>滿 5 次會暫時封存</b>，讓新留的碼先發；等沒有新的碼了，封存的碼才會再拿出來輪流。每組<b>最多發 20 次就下架</b>。</p>
     <div class="tiles loading" id="tiles" aria-live="polite" aria-label="邀請碼載入中">
       <span class="tile">·</span><span class="tile">·</span><span class="tile">·</span><span class="tile">·</span><span class="tile">·</span><span class="tile">·</span>
     </div>
@@ -192,10 +191,8 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
       <p>官方寫的是「好友在加入後的 48 小時內」到設定裡兌換。超過 48 小時的帳號可能就沒辦法兌換了，但你還是可以把自己的碼留在這裡給新朋友用。</p></details>
     <details><summary>抽到的碼不能用怎麼辦？</summary>
       <p>按「換一組」再抽一次，並按「這組不能用？回報」。被多人回報的碼會自動停止發送。</p></details>
-    <details><summary>為什麼我的碼發了 5 次就停了？</summary>
-      <p>因為留碼的人很多，每組碼發滿 5 次會先暫時封存，讓還沒被發過的新碼先輪。等新的碼都發完了，封存的碼會再拿出來輪流，每組最多發 20 次就下架。</p></details>
     <details><summary>「優先贊助作者」是什麼？</summary>
-      <p>是作者自己的邀請碼，放在獨立的區塊，要不要用由你決定。作者的碼不會混進大家的輪流，所以不會佔掉其他網友被抽到的機會。</p></details>
+      <p>是作者自己的邀請碼，放在獨立的區塊，要不要用由你決定。用不用都不影響下面大家留的碼怎麼輪流。</p></details>
     <details><summary>這個網站會存我的資料嗎？</summary>
       <p>只存你自己貼上的 6 碼邀請碼和留碼時間，不需要登入，也不收任何個人資料。</p></details>
   </section>
@@ -332,10 +329,7 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
       const r = await call({ a: "mine", code: mine });
       if (r && r.ok && r.found) {
         const n = r.shown || 0;
-        const tail = r.state === "retired" ? "已經發滿 20 次下架了，謝謝你！"
-          : r.state === "rested" ? "已經發給 " + n + " 位網友，目前暫時封存，等新的碼發完會再輪到你。"
-          : "目前已經發給 " + n + " 位網友（滿 5 次會暫時封存）。";
-        box.append(document.createTextNode(tail));
+        box.append(document.createTextNode("目前已經發給 " + n + " 位網友。"));
       }
     } catch {}
   }
